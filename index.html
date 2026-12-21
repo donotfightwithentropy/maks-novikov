@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SerlinoLab — For men who demand better</title>
+<meta name="description" content="Clean men's skincare, made in Italy since 1987.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#17162E; --navy-deep:#100F22; --gold:#C9A36A;
+  --muted:#C9C7DA; --muted-2:#A9A7BE; --line:rgba(255,255,255,.12);
+  --serif:'Cormorant Garamond',Georgia,serif; --sans:Jost,system-ui,sans-serif;
+  --pad:40px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--navy);color:#fff;font-family:var(--sans);font-weight:300;font-size:17px;line-height:1.6;font-variant-numeric:lining-nums}
+a{color:inherit;text-decoration:none}
+a:hover{opacity:.75}
+img{display:block;max-width:100%}
+.wrap{max-width:1360px;margin:0 auto;padding:0 var(--pad)}
+.caps{text-transform:uppercase;letter-spacing:.16em}
+.only-mobile{display:none}
+
+/* Header */
+.header{border-bottom:1px solid transparent}
+.header .wrap{display:flex;align-items:center;gap:24px 56px;padding-top:28px;padding-bottom:28px}
+.logo img{width:132px;height:auto}
+.nav{display:flex;flex-wrap:wrap;gap:32px;font-size:15px;flex:1}
+.actions{display:flex;align-items:center;gap:24px;font-size:14px}
+.cart{display:flex;align-items:center;gap:10px;border:1px solid rgba(255,255,255,.4);padding:10px 18px}
+.icon-btn{width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:none;border:0;color:#fff;padding:0;cursor:pointer}
+.mobile-menu{display:none}
+.mobile-actions{display:none}
+
+/* Hero */
+.hero{position:relative;height:640px;overflow:hidden;background:#020A1D}
+.hero-media{position:absolute;inset:0}
+.hero-media img{width:100%;height:100%;object-fit:cover;object-position:78% center}
+.hero-text{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:center;gap:32px}
+.eyebrow{margin:0;font-size:12px;font-weight:400;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+h1{margin:0 0 0 -.04em;font-family:var(--serif);font-weight:600;font-size:88px;line-height:.96;letter-spacing:-.01em}
+.hero-cta{display:flex;flex-wrap:wrap;gap:28px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--gold);color:var(--navy);padding:18px 40px;font-size:14px;font-weight:500;letter-spacing:.16em;text-transform:uppercase}
+.hero-note{font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:#D8D6E6}
+
+/* Press */
+.press{border-bottom:1px solid var(--line)}
+.press .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:24px 56px;padding-top:36px;padding-bottom:36px}
+.press-label{margin:0;font-size:14px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);white-space:nowrap}
+.press-logos{flex:1;min-width:280px;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:20px 44px}
+.press-logos img{height:20px;width:auto;opacity:.9}
+.press-logos img.gq{height:22px}
+.press-logos img.sty{height:17px}
+
+/* Products */
+.shop .wrap{padding-top:120px;padding-bottom:120px}
+.shop-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:56px}
+h2{margin:0;font-family:var(--serif);font-weight:600;font-size:72px;line-height:.98}
+.link{font-size:14px;letter-spacing:.16em;text-transform:uppercase;border-bottom:1px solid var(--gold);padding-bottom:4px;color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:48px 28px}
+.card{display:flex;flex-direction:column;gap:16px}
+.card img{width:100%;aspect-ratio:4/5;object-fit:cover;background:#E9E3D9}
+.card-name{font-family:var(--serif);font-weight:600;font-size:26px;line-height:1.1}
+.card-price{color:var(--muted)}
+.card-price s{color:#8E8CA6;margin-left:6px}
+
+/* Footer */
+.footer{background:var(--navy-deep);color:var(--muted);font-size:15px}
+.footer .wrap{padding-top:88px;padding-bottom:40px;display:flex;flex-direction:column;gap:64px}
+.footer-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px}
+.footer-col{display:flex;flex-direction:column;gap:10px}
+.footer-col h3{margin:0 0 4px;font-size:13px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:#fff}
+.footer-brand img{width:140px;height:auto;margin-bottom:8px}
+.legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding-top:28px;border-top:1px solid var(--line);font-size:13px;color:var(--muted-2)}
+.legal nav{display:flex;gap:24px}
+
+/* Tablet */
+@media (max-width:1100px){
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .footer-cols{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .nav{gap:22px}
+}
+
+/* Mobile */
+@media (max-width:767px){
+  :root{--pad:20px}
+  body{font-size:16px}
+  .only-mobile{display:block}
+  .only-desktop{display:none!important}
+
+  .header{border-bottom-color:rgba(255,255,255,.1)}
+  .header .wrap{height:68px;padding-top:0;padding-bottom:0;padding-right:12px;justify-content:space-between}
+  .logo img{width:92px}
+  .nav,.actions{display:none}
+  .mobile-actions{display:flex;align-items:center}
+  .link .only-mobile{display:inline}
+  .mobile-menu.open{display:block;border-top:1px solid rgba(255,255,255,.1)}
+  .mobile-menu nav{display:flex;flex-direction:column;padding:8px 20px 24px}
+  .mobile-menu a{padding:14px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:17px}
+
+  .hero{height:auto;overflow:visible;background:none}
+  .hero-text{height:auto;padding-top:40px;padding-bottom:28px;gap:16px}
+  .hero-media{position:relative;height:420px;overflow:hidden;background:#020A1D}
+  .hero-media img{object-position:76% 100%}
+  h1{font-size:54px}
+  .mobile-cta{padding:24px 20px 32px;display:flex;flex-direction:column;gap:14px}
+  .mobile-cta .btn{height:56px;padding:0}
+  .mobile-cta p{margin:0;text-align:center;font-size:13px;color:var(--muted)}
+
+  .press{border-top:1px solid rgba(255,255,255,.1)}
+  .press .wrap{flex-direction:column;gap:24px;padding-top:32px;padding-bottom:32px}
+  .press-label{font-size:12px}
+  .press-logos{justify-content:center;gap:22px 32px;min-width:0}
+  .press-logos img{height:16px}
+  .press-logos img.gq{height:18px}
+  .press-logos img.sty{height:13px}
+
+  .shop .wrap{padding-top:64px;padding-bottom:72px}
+  .shop-head{margin-bottom:32px;gap:16px;flex-wrap:nowrap}
+  h2{font-size:44px;line-height:1}
+  .link{font-size:12px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 14px}
+  .card{gap:10px}
+  .card-name{font-size:20px;line-height:1.15}
+  .card-price{font-size:14px}
+  .card.featured{grid-column:1 / -1;gap:12px}
+  .card.featured img{aspect-ratio:1/1}
+  .card.featured .card-name{font-size:26px}
+  .card.featured .card-price{font-size:16px}
+
+  .footer .wrap{padding-top:56px;padding-bottom:32px;gap:40px}
+  .footer-cols{gap:32px 16px}
+  .footer-brand,.footer-contact{grid-column:1 / -1}
+  .footer-brand img{width:104px}
+  .legal{flex-direction:column-reverse;gap:10px}
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="SerlinoLab home"><img src="assets/img/logo-serlinolab.png" alt="SerlinoLab"></a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#shop">All products</a><a href="#">Track your order</a><a href="#">Manage subscription</a><a href="#">Contact</a><a href="#">Our story</a>
+    </nav>
+    <div class="actions">
+      <a href="#">Log in</a>
+      <a class="cart" href="#"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>Cart (0)</a>
+    </div>
+    <div class="mobile-actions">
+      <a class="icon-btn" href="#" aria-label="Account"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></a>
+      <a class="icon-btn" href="#" aria-label="Cart, 0 items"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></a>
+      <button class="icon-btn" type="button" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 8h18M3 16h18"/></svg></button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobile-menu">
+    <nav aria-label="Mobile">
+      <a href="#shop">All products</a><a href="#">Track your order</a><a href="#">Manage subscription</a><a href="#">Contact</a><a href="#">Our story</a><a href="#">Log in</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero" aria-label="For men who demand better">
+  <div class="wrap hero-text">
+    <p class="eyebrow only-mobile">Made in Italy · Since 1987</p>
+    <h1>For men<br>who demand<br>better.</h1>
+    <div class="hero-cta only-desktop">
+      <a class="btn" href="#shop">Shop Now</a>
+      <span class="hero-note">Made in Italy · Since 1987</span>
+    </div>
+  </div>
+  <div class="hero-media"><img src="assets/img/hero.jpg" alt="Two bottles of SerlinoLab Crema Viso Notte on a stone with an olive branch"></div>
+</section>
+
+<div class="mobile-cta only-mobile">
+  <a class="btn" href="#shop">Shop Now</a>
+  <p>60-day money-back guarantee</p>
+</div>
+
+<section class="press" aria-label="As featured in">
+  <div class="wrap">
+    <p class="press-label">As featured in</p>
+    <div class="press-logos">
+      <img class="gq" src="assets/press/gq.png" alt="GQ">
+      <img src="assets/press/vanity-fair.png" alt="Vanity Fair">
+      <img src="assets/press/marie-claire.png" alt="Marie Claire">
+      <img src="assets/press/uomo-moderno.png" alt="Uomo Moderno">
+      <img class="sty" src="assets/press/stylosophy.png" alt="Stylosophy">
+    </div>
+  </div>
+</section>
+
+<section class="shop" id="shop">
+  <div class="wrap">
+    <div class="shop-head">
+      <h2>Bestseller</h2>
+      <a class="link" href="#"><span class="only-desktop">View all products</span><span class="only-mobile">View all</span></a>
+    </div>
+    <div class="grid">
+      <a class="card featured" href="#"><img src="assets/img/essential-kit.jpg" alt="SerlinoLab Essential Kit: face cleanser, night cream, eye cream and gift box" style="object-position:40% center"><span class="card-name">The Essential Kit</span><span class="card-price">$119.99 <s>$150.00</s></span></a>
+      <a class="card" href="#"><img src="assets/img/night-cream.jpg" alt="SerlinoLab AntiAge Night Cream bottle on marble"><span class="card-name">AntiAge Night Cream</span><span class="card-price">$69.99</span></a>
+      <a class="card" href="#"><img src="assets/img/eye-cream.jpg" alt="SerlinoLab Eye Cream tube against marble"><span class="card-name">Eye Cream</span><span class="card-price">$49.99</span></a>
+      <a class="card" href="#"><img src="assets/img/body-cream.jpg" alt="SerlinoLab Body Cream bottle on marble"><span class="card-name">Body Cream</span><span class="card-price">$44.99</span></a>
+      <a class="card" href="#"><img src="assets/img/self-tanning-drops.jpg" alt="SerlinoLab Self Tanning Drops bottle with dropper"><span class="card-name">Self Tanning Drops</span><span class="card-price">$39.99</span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-cols">
+      <div class="footer-col footer-brand"><img src="assets/img/logo-serlinolab.png" alt="SerlinoLab"><span>Men’s skincare made in Italy since 1987.</span></div>
+      <div class="footer-col"><h3>Shop</h3><a href="#">All products</a><a href="#">Essential Kit</a><a href="#">Manage subscription</a><a href="#">Track your order</a></div>
+      <div class="footer-col"><h3>Company</h3><a href="#">Our story</a><a href="#">Satisfaction guaranteed</a><a href="#">Shipping policy</a><a href="#">Careers</a></div>
+      <div class="footer-col footer-contact"><h3>Contact</h3><a href="mailto:info@serlinolab.com">info@serlinolab.com</a><a href="tel:+18134190008">+1 813-419-0008</a><span>Mon–Fri, 9 am–5 pm ET</span><span>7901 4th St N, Ste 300<br>St. Petersburg, FL 33702</span></div>
+    </div>
+    <div class="legal">
+      <span>© 2026 SerlinoLab LLC</span>
+      <nav aria-label="Legal"><a href="#">Privacy Policy</a><a href="#">Terms of Service</a></nav>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var btn=document.getElementById('menu-btn'), menu=document.getElementById('mobile-menu');
+  btn.addEventListener('click',function(){
+    var open=menu.classList.toggle('open');
+    btn.setAttribute('aria-expanded',open?'true':'false');
+    btn.setAttribute('aria-label',open?'Close menu':'Open menu');
+  });
+})();
+</script>
+</body>
+</html>
